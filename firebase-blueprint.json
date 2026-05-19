@@ -1,0 +1,59 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Student basic info, current semester scores, and historical grades",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "class": { "type": "string" },
+        "number": { "type": "string" },
+        "scores": { "type": "object", "description": "Map of subjectId to score (number or null)" },
+        "historicalGpas": { "type": "object", "description": "Map of semesterId to GPA" },
+        "historicalUnits": { "type": "object", "description": "Map of semesterId to units" }
+      },
+      "required": ["id", "name"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Subject metadata",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "units": { "type": "number" },
+        "average": { "type": "number" }
+      },
+      "required": ["id", "name", "units"]
+    },
+    "Admission": {
+        "title": "Admission",
+        "description": "Historical university admission result",
+        "type": "object",
+        "properties": {
+            "id": { "type": "string" },
+            "university": { "type": "string" },
+            "department": { "type": "string" },
+            "selectionType": { "type": "string" },
+            "admissionType": { "type": "string" },
+            "admissionGrade": { "type": "number" }
+        },
+        "required": ["id", "university", "admissionGrade"]
+    }
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "Student records"
+    },
+    "/subjects/{subjectId}": {
+      "schema": "Subject",
+      "description": "Subject definitions"
+    },
+    "/admissions/{admissionId}": {
+        "schema": "Admission",
+        "description": "Historical admission database"
+    }
+  }
+}

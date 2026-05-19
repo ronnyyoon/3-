@@ -1,0 +1,8 @@
+{
+  "name": "여수고등학교 3학년 성적예측시스템",
+  "description": "여수고등학교 3학년 학생들을 위한 내신 성적 분석 및 예측 전문 플랫폼",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
