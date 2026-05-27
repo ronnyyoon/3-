@@ -1,8 +1,6 @@
-
 import React, { useState, useMemo } from 'react';
-import { motion } from 'motion/react';
 import { useFirebase } from '../lib/FirebaseContext';
-import { ListFilter, User, ChevronDown } from 'lucide-react';
+import { ListFilter, ChevronDown } from 'lucide-react';
 import { cn } from '@/src/lib/utils';
 
 import { getGradeStyles } from './SubjectStats';
@@ -52,14 +50,14 @@ export default function ClassGradesList({ onSubjectClick }: ClassGradesListProps
         </div>
       </div>
 
-      <div className="glass-card shadow-2xl shadow-black/20 overflow-hidden">
+      <div className="glass-card shadow-2xl shadow-black/20 overflow-hidden border border-white/10">
         <div className="overflow-x-auto custom-scrollbar">
           <table className="w-full text-left border-collapse table-fixed">
             <thead>
               <tr className="bg-white/5 border-b border-white/10">
-                <th className="sticky left-0 bg-[#0f172a] px-2 py-3 text-[9px] font-bold text-slate-400 uppercase tracking-widest z-20 border-r border-white/5 shadow-[4px_0_8px_rgba(0,0,0,0.3)] w-[85px]">성명 (번호)</th>
+                <th className="sticky left-0 bg-[#0f172a] px-2 py-3.5 text-[9px] font-bold text-slate-400 uppercase tracking-widest z-20 border-r border-white/5 shadow-[4px_0_8px_rgba(0,0,0,0.3)] w-[85px]">성명 (번호)</th>
                 {orderedSubjects.map(sub => (
-                  <th key={sub.id} className="px-0.5 py-3 text-[9px] font-bold text-slate-500 uppercase tracking-tighter text-center group border-r border-white/5 last:border-r-0">
+                  <th key={sub.id} className="px-0.5 py-3.5 text-[9px] font-bold text-slate-500 uppercase tracking-tighter text-center group border-r border-white/5 last:border-r-0">
                     <button 
                       onClick={() => onSubjectClick(sub.id)}
                       className="hover:text-blue-400 transition-colors w-full"
